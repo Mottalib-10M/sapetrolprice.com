@@ -3,18 +3,18 @@ import { PAGES, pageById } from '../lib/pages';
 import type { Group } from '../lib/page-types';
 export interface NavLink { href: string; label: string } export interface NavCategory { label: string; links: NavLink[] }
 const CORE: Record<string, string> = { home: 'Petrol price next month', method: 'How the estimate is made', about: 'About', widget: 'Embed the estimate', contact: 'Contact', editorial: 'Editorial policy', privacy: 'Privacy', terms: 'Legal notice', cookies: 'Cookies' };
-export const GROUPS: Array<{ id: Group; label: string }> = [
+export const GROUPS: Array<{ id: Group; label: string; menu?: string }> = [
   { id: 'prices', label: 'Next month and history' },
   { id: 'fuels', label: 'Price by fuel' },
   { id: 'costs', label: 'What driving costs you' },
   { id: 'why', label: 'Why the price moves' },
-  { id: 'rates', label: 'Also: interest rates and your bond' },
+  { id: 'rates', label: 'Also: interest rates and your bond', menu: 'Interest rates and your bond' },
 ];
 export const label = (id: string, _lang?: Locale) => CORE[id] ?? pageById(id)?.nav ?? id;
 const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), label: label(id) });
 const inMenu = (g: Group, lang: Locale): NavLink[] => PAGES.filter((p) => p.group === g).map((p) => link(p.id, lang));
 export function navCategories(lang: Locale): NavCategory[] {
-  return GROUPS.map((g) => ({ label: g.label, links: inMenu(g.id, lang) })).filter((c) => c.links.length);
+  return GROUPS.map((g) => ({ label: g.menu ?? g.label, links: inMenu(g.id, lang) })).filter((c) => c.links.length);
 }
 // Method: linked in the footer and the mobile menu, outside the top menu so that it fits on one line.
 export const navDirect = (_lang: Locale): NavLink[] => [];

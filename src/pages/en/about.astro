@@ -11,8 +11,8 @@ const title = 'SA Petrol Price 2026: Who Publishes These Fuel Estimates';
 const description = 'SA Petrol Price in 2026: who publishes the petrol, diesel and interest rate estimates, the CEF and Reserve Bank data behind them, and what the site never sells.';
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header slot="bandeau" class="mb-3"><h1 class="font-serif text-[1.75rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">About SA Petrol Price</h1></header>
   <article class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>About SA Petrol Price</h1>
     <p>{AUTHOR_DESC.en}</p>
     <h2>Why these fuel estimates exist</h2>
     <p>Every month, motorists in South Africa want to know whether petrol and diesel will go up or down on the first Wednesday. The answer sits in documents the Central Energy Fund publishes as PDF files, and most articles quote a figure without its date or its method, sometimes two different figures on the same day.</p>

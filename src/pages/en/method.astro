@@ -16,8 +16,8 @@ const bt = (rows: typeof K.BT.p95) => rows.map((r) => [K.day(r.effective), K.day
 const g = (x: number, d = 0) => `${x < 0 ? '-' : ''}${K.dec(Math.abs(x), d)}c`;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'How the estimate is made', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'How the estimate is made', path }])]} breadcrumbs={[{ label: 'How the estimate is made' }]}>
+  <header slot="bandeau" class="mb-3"><h1 class="font-serif text-[1.75rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">How the petrol price estimate is made</h1></header>
   <article class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>How the petrol price estimate is made</h1>
     <p><strong>The estimate takes the average over- or under-recovery the Central Energy Fund (CEF) publishes for the current window, fills the business days still to come with the latest daily figure, rounds the window average to the cent as the statement does, then adds the levy changes already announced. Every figure was read in the documents on {K.day(K.RETRIEVED)}.</strong></p>
     <p>{VALUE}</p>
     <h2>1. The documents read</h2>
