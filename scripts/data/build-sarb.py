@@ -16,16 +16,26 @@ def get(url):
     return subprocess.run(['curl', '-sL', '-A', UA, '-m', '60', url], check=True, capture_output=True, text=True).stdout
 
 
+def api(path):
+    # The SARB API resets connections for hours at a time (2026-12-10): keep the last reading, dated, rather than
+    # stop the CEF update with it. The pages show the date of the SARB reading (sarb.json "built").
+    try:
+        return get(API + path)
+    except subprocess.CalledProcessError as e:
+        print(f'::warning::SARB API unreachable ({API + path}, curl exit {e.returncode}): sarb.json kept from the last reading')
+        raise SystemExit(0)
+
+
 today = dt.date.today().isoformat()
 series = {}
 for code, key in (('MMRD002A', 'repo'), ('MMRD000A', 'prime')):
-    obs = sorted(json.loads(get(f'{API}Shared/GetTimeseriesObservations/{code}/2023-01-01/{today}')), key=lambda o: o['Period'])
+    obs = sorted(json.loads(api(f'Shared/GetTimeseriesObservations/{code}/2023-01-01/{today}')), key=lambda o: o['Period'])
     steps, prev = [], None
     for o in obs:
         if o['Value'] != prev:
             steps.append({'from': o['Period'][:10], 'rate': o['Value']}); prev = o['Value']
     series[key] = {'code': code, 'steps': steps, 'last': {'date': obs[-1]['Period'][:10], 'rate': obs[-1]['Value']}}
-cur = json.loads(get(API + 'CurrentMarketRates'))
+cur = json.loads(api('CurrentMarketRates'))
 WANT = {'MMRD002A': 'repo', 'MMRD000A': 'prime', 'MMRD203A': 'tbill91', 'MMRD212A': 'tbill364', 'MMRD403A': 'jibar3m', 'MMRD855A': 'zaronia'}
 market = {WANT[o['TimeseriesCode']]: {'name': o['Name'], 'date': o['Date'][:10], 'rate': o['Value']} for o in cur if o['TimeseriesCode'] in WANT}
 page = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', get(MPC_PAGE))))
