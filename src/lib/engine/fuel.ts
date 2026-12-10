@@ -37,17 +37,22 @@ export function businessDays(a: string, b: string): number {
   return n;
 }
 
-/** Pricing windows of 2026 ran 20 to 25 business days (statements of March to November). The window that opened on
- *  30 October is assumed to close on Thursday 26 November, 20 business days, like the windows of October and November. */
-export const WINDOW_END_ASSUMED = '2026-11-26';
+/** Pricing windows of 2026 ran 20 to 25 business days (statements of March to December). The window that opened on
+ *  27 November is assumed to close on Thursday 31 December, like the window of a year earlier (28 November 2025 to
+ *  1 January 2026, statement of 2 January 2026). */
+export const WINDOW_END_ASSUMED = '2026-12-31';
 export const WINDOW_DAYS = businessDays(LATEST.window[0], WINDOW_END_ASSUMED);
 export const DAYS_SO_FAR = businessDays(LATEST.window[0], LATEST.window[1]);
-/** Next change: first Wednesday of December 2026; the levy relief runs "for the period 4 November to 1 December 2026". */
-export const NEXT_CHANGE = '2026-12-02';
+/** Next change: first Wednesday of January 2027; the levy relief runs "for the period 2 December 2026 to 5 January 2027". */
+export const NEXT_CHANGE = '2027-01-06';
+/** Last day of the prices now in force and of the reduced levy ("for the period 2 December 2026 to 5 January 2027"). */
+export const IN_FORCE_UNTIL = '2027-01-05';
+export const RELIEF_UNTIL = '2027-01-05';
 
-/** Fuel levy in force now and the full rate it returns to (statements of 7 October and 4 November 2026). */
+/** Fuel levy in force now and the full rate it returns to. The full rate is written out: 279 + 150 and 116 + 300 in the
+ *  statement of 30 October 2026, 329 + 100 and 266 + 150 in that of 27 November 2026 (PREV_MONTH is itself reduced). */
 export const LEVY_NOW = LAST_MONTH.fuelLevy;
-export const LEVY_FULL = PREV_MONTH.fuelLevy;
+export const LEVY_FULL = { petrol: 429, diesel: 416 };
 export const RELIEF = { petrol: LEVY_FULL.petrol - LEVY_NOW.petrol, diesel: LEVY_FULL.diesel - LEVY_NOW.diesel };
 const reliefOf = (p: Product) => (isPetrol(p) ? RELIEF.petrol : isDiesel(p) ? RELIEF.diesel : 0);
 
@@ -66,7 +71,7 @@ export interface ForecastIn {
   method?: 'latest' | 'average';
   /** Move of the Basic Fuel Price for the rest of the window, in percent (oil and rand together). */
   move?: number;
-  /** Does the levy relief end on 1 December as announced? */
+  /** Does the levy relief end on 5 January 2027 as announced? */
   reliefEnds?: boolean;
   /** Change of the slate levy, c/l (the statement sets it from the slate balance; not known in advance). */
   slate?: number;
@@ -149,7 +154,9 @@ export const RATES_DATE = SARB.repo.last.date;
 export const REPO_STEPS = SARB.repo.steps;
 export const PRIME_STEPS = SARB.prime.steps;
 export const MARKET = SARB.market;
-export const MPC_NEXT = SARB.mpcUpcoming;
+// The SARB page keeps a decision in its "upcoming" list for a few days after it: only dates after the last rate reading count.
+export const MPC_NEXT = SARB.mpcUpcoming.filter((d) => d > SARB.repo.last.date);
+if (MPC_NEXT.length < 4) throw new Error(`sarb.json: only ${MPC_NEXT.length} MPC dates after ${SARB.repo.last.date}, the rate pages need 4`);
 export const SARB_BUILT = SARB.built;
 
 /** Monthly instalment of a loan repaid in equal monthly payments. Rate in percent a year. */

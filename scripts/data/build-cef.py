@@ -33,11 +33,12 @@ STATEMENTS = [
     '2026/08/Press-Release-28-August-2026-Change-02-September-2026.pdf',
     '2026/10/Press-Release-02-October-2026-Change-07-October-2026.pdf',
     '2026/11/Press-Release-30-October-2026-Change-04-November-2026.pdf',
+    '2026/12/Press-Release-27-November-2026-Change-02-December-2026.pdf',
 ]
 # One daily Basic Fuel Price sheet near the middle of each pricing window, and the latest one.
 DAILIES = ['2026/01/Daily-12-01-2026.pdf', '2026/02/Daily-12-02-2026.pdf', '2026/03/Daily-12-03-2026.pdf', '2026/04/Daily-13-04-2026.pdf',
            '2026/05/Daily-12-05-2026.pdf', '2026/06/Daily-12-06-2026.pdf', '2026/07/Daily-13-07-2026.pdf', '2026/08/Daily-12-08-2026.pdf',
-           '2026/09/Daily-14-09-2026.pdf', '2026/10/Daily-12-10-2026.pdf', '2026/11/Daily-11-11-2026.pdf']
+           '2026/09/Daily-14-09-2026.pdf', '2026/10/Daily-12-10-2026.pdf', '2026/11/Daily-11-11-2026.pdf', '2026/12/Daily-09-12-2026.pdf']
 # Yearly list pages of the CEF (read on 2026-11-14): media statements, then daily Basic Fuel Price sheets.
 STATEMENT_PAGES = ['https://cefgroup.co.za/2026-3/']
 DAILY_PAGES = ['https://cefgroup.co.za/2026-4/']

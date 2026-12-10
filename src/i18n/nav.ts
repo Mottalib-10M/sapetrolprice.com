@@ -23,4 +23,4 @@ export const footerColumns = (lang: Locale): NavCategory[] => [
   { label: 'This site', links: ['home', 'method', 'about', 'contact', 'editorial', 'widget', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) },
 ];
 /** The pages most people come for, one click from any page (RECETTE §18.2). */
-export const popularLinks = (lang: Locale): NavLink[] => ['petrol-price-december-2026', 'diesel-price', 'petrol-95-price', 'repo-rate', 'prime-rate', 'bond-repayment'].filter((id) => pageById(id)).map((id) => link(id, lang));
+export const popularLinks = (lang: Locale): NavLink[] => ['petrol-price-january-2027', 'diesel-price', 'petrol-95-price', 'repo-rate', 'prime-rate', 'bond-repayment'].filter((id) => pageById(id)).map((id) => link(id, lang));

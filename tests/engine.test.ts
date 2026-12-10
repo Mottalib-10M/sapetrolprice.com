@@ -5,8 +5,8 @@ import { getTool } from '../src/lib/tool-specs';
 
 describe('fuel engine', () => {
   it('November statement: 95 change = under-recovery - levy relief + slate increase, rounded', () => {
-    const n = E.LAST_MONTH, o = E.PREV_MONTH;
-    expect(Math.round(-n.recovery!.p95 - E.RELIEF.petrol + (n.slate - o.slate))).toBe(n.change.p95);
+    const i = E.MONTHS.findIndex((m) => m.effective === '2026-11-04'), n = E.MONTHS[i], o = E.MONTHS[i - 1];
+    expect(Math.round(-n.recovery!.p95 - (o.fuelLevy.petrol - n.fuelLevy.petrol) + (n.slate - o.slate))).toBe(n.change.p95);
   });
   it('price structure of 95 adds up to the Gauteng pump price', () => {
     expect(E.structureOf('p95').total).toBeCloseTo(E.inForce('p95'), 1);

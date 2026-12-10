@@ -1,0 +1,7 @@
+[
+  {"page": "/en/petrol-price-january-2027/", "chiffre": "Prix officiels du 6 janvier 2027 (95, 93, diesel, lampant, GPL) : remplacer l'estimation, puis passer au mois suivant (WINDOW_END_ASSUMED, NEXT_CHANGE, IN_FORCE_UNTIL dans src/lib/engine/fuel.ts, STATEMENTS de build-cef.py, textes)", "source": "CEF, communiqué de fin décembre 2026 (https://cefgroup.co.za/2026-3/)", "relireLe": "2027-01-02"},
+  {"page": "*", "chiffre": "Estimation du changement du 6 janvier 2027 reprise sur toutes les pages (simulateurs et textes tirés de src/lib/engine/fuel.ts) : à remplacer par les prix officiels", "source": "CEF, communiqué de fin décembre 2026 (https://cefgroup.co.za/2026-3/)", "relireLe": "2027-01-02"},
+  {"page": "/en/fuel-levy/", "chiffre": "Fin ou prolongation de la baisse de fuel levy après le 5 janvier 2027 (RELIEF_UNTIL, LEVY_FULL)", "source": "CEF / Trésor national, communiqué de janvier 2027", "relireLe": "2027-01-02"},
+  {"page": "/en/mpc-meeting-dates/", "chiffre": "Décision MPC du 28 janvier 2027", "source": "SARB, déclaration MPC (https://www.resbank.co.za/en/home/publications/statements/mpc-statements)", "relireLe": "2027-01-29"},
+  {"page": "/en/fuel-levy/", "chiffre": "Taux de fuel levy et RAF levy 2027/28", "source": "Budget national, février 2027 (Trésor national)", "relireLe": "2027-02-26"}
+]

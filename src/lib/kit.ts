@@ -31,6 +31,7 @@ export const KIT = {
   /** "7.25%" */
   rate: (x: number) => `${formatNumber(x, 2)}%`,
   tank: E.tank,
-  RETRIEVED: P.retrieved_at,
+  /** Date the CEF and SARB documents were last read (cef.json, sarb.json). */
+  RETRIEVED: [E.CEF_BUILT, E.SARB_BUILT].sort().pop()!,
 };
 export type Kit = typeof KIT;

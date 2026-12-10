@@ -8,7 +8,7 @@ import type { ToolSpec, V, Input, ToolOut } from './tool-types';
 import { formatNumber } from './format';
 import { rand, rc, rpl, dc, dr, cents, rec, effect, effectRow, moveWords, num, pct, day, monthName } from './fmt';
 import {
-  forecast, PRODUCT_NAME, type Product, isPetrol, isDiesel, inForce, COAST_GAP, LAST_MONTH, PREV_MONTH, LATEST, NEXT_CHANGE, RELIEF, SMNRP_RATIO,
+  forecast, PRODUCT_NAME, type Product, isPetrol, isDiesel, inForce, COAST_GAP, LAST_MONTH, PREV_MONTH, LATEST, NEXT_CHANGE, RELIEF, RELIEF_UNTIL, IN_FORCE_UNTIL, LEVY_FULL, SMNRP_RATIO,
   HISTORY, MONTHS, DAILIES, WINDOW_END_ASSUMED as WINDOW_END, structureOf, tank, perKm, monthly, randEffect, instalment, interestTotal, PRIME, REPO, MPC_NEXT, MARKET, rateAt, PRIME_STEPS,
 } from './engine/fuel';
 
@@ -50,7 +50,7 @@ const BP = [-50, -25, 0, 25, 50].map((x) => ({ value: String(x), label: x === 0 
  * parts add up to the change exactly. A recovery is the CEF's gap: positive = over-recovery = the price comes DOWN.
  */
 export type Forecast = ReturnType<typeof forecast>;
-/** "Petrol 95 in Gauteng (inland) drops by R2.32 a litre on 2 December 2026, from R30.24 to R27.92 · coast R27.05" */
+/** "Petrol 95 in Gauteng (inland) drops by R2.32 a litre on 6 January 2027, from R30.24 to R27.92 · coast R27.05" */
 export function answerLine(p: Product, f: Forecast): string {
   const coast = hasCoast(p) ? `; at the coast (Durban, Cape Town, Gqeberha) ${rpl(f.nextCoast)}` : '';
   return `${PRODUCT_NAME[p]} in Gauteng (inland) ${moveWords(f.change)} on ${day(NEXT_CHANGE)}, from ${rpl(f.now)} today (${dc(f.change)})${coast}.`;
@@ -73,7 +73,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
   /** Next month's price for one fuel, from the CEF figures to date. */
   forecast: (arg = {}) => spec([
     PRODUCT(),
-    { kind: 'select', id: 'relief', label: 'Fuel levy relief after 1 December', def: 'ends', options: [{ value: 'ends', label: 'Ends as announced (levy back to full)' }, { value: 'kept', label: 'Extended for another month' }], help: `R${formatNumber(RELIEF.petrol / 100, 2)} a litre on petrol, R${formatNumber(RELIEF.diesel / 100, 2)} on diesel until 1 December` },
+    { kind: 'select', id: 'relief', label: `Fuel levy relief after ${day(RELIEF_UNTIL)}`, def: 'ends', options: [{ value: 'ends', label: 'Ends as announced (levy back to full)' }, { value: 'kept', label: 'Extended for another month' }], help: `R${formatNumber(RELIEF.petrol / 100, 2)} a litre on petrol, R${formatNumber(RELIEF.diesel / 100, 2)} on diesel until ${day(RELIEF_UNTIL)}` },
     { kind: 'select', id: 'move', label: 'Oil and rand until the window closes', def: '0', options: MOVES, adv: true, short: 'Oil and rand' },
     { kind: 'select', id: 'method', label: 'Days still to come', def: 'latest', options: [{ value: 'latest', label: 'At the latest daily figure (closer in 2026)' }, { value: 'average', label: 'At the average so far' }], adv: true, short: 'Days still to come' },
     { kind: 'select', id: 'slate', label: 'Slate levy change', def: '0', options: SLATES, adv: true, short: 'Slate levy' },
@@ -104,7 +104,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
     const now = zonePrice(p, z, f.now), next = zonePrice(p, z, f.next);
     return {
       label: `${num(l)} litres of ${PRODUCT_NAME[p].toLowerCase()}, ${zoneWord(p, z)}`, value: rand(tank(l, now)),
-      sub: `at ${rpl(now)} a litre (${basis(p)} until ${day('2026-12-01')})`,
+      sub: `at ${rpl(now)} a litre (${basis(p)} until ${day(IN_FORCE_UNTIL)})`,
       example: `Example: a ${num(l)}-litre tank in ${zoneWord(p, z)}`,
       rows: [[`Same tank from ${day(NEXT_CHANGE)} (estimate)`, rand(tank(l, next))], ['Difference per tank', `${tank(l, f.change) >= 0 ? '+' : '-'}${rand(Math.abs(tank(l, f.change)))}`], ['Four tanks a month at today’s price', rand(4 * tank(l, now))]],
       note: isPetrol(p) ? undefined : 'Diesel and paraffin: this is the regulated wholesale price; stations add their own margin.',
@@ -159,14 +159,14 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
     const l = n(v, 'litres'), zi = s(v, 'zone') === 'coast' ? 1 : 0;
     const rows2026 = HISTORY.filter((h) => h.date >= '2026-01-01');
     const before = HISTORY.filter((h) => h.date < '2026-01-01').pop()!;
-    const months = Array.from({ length: 11 }, (_, i) => `2026-${String(i + 1).padStart(2, '0')}-15`).map((d) => ({ d, h: [...rows2026].reverse().find((h) => h.date <= d) ?? before }));
+    const months = Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, '0')}-15`).map((d) => ({ d, h: [...rows2026].reverse().find((h) => h.date <= d) ?? before }));
     const costs = months.map((m) => tank(l, m.h.p95[zi]));
     const total = costs.reduce((a, b) => a + b, 0);
     const lo = Math.min(...costs), hi = Math.max(...costs);
     return {
-      label: `Petrol 95 bought from January to November 2026`, value: rand(total), sub: `${num(l)} litres a month, ${zi ? 'coast' : 'Gauteng'} · cheapest month ${rand(lo)}, dearest ${rand(hi)}`,
+      label: `Petrol 95 bought from January to December 2026`, value: rand(total), sub: `${num(l)} litres a month, ${zi ? 'coast' : 'Gauteng'} · cheapest month ${rand(lo)}, dearest ${rand(hi)}`,
       example: `Example: ${num(l)} litres a month`,
-      rows: [['Same litres at January’s price', rand(costs[0] * 11)], ['Extra paid over 11 months', rand(total - costs[0] * 11)], ['Average month', rand(total / 11)]],
+      rows: [['Same litres at January’s price', rand(costs[0] * 12)], ['Extra paid over 12 months', rand(total - costs[0] * 12)], ['Average month', rand(total / 12)]],
       table: { caption: 'Your monthly petrol bill, mid-month price of each month', headers: ['Month', 'Price a litre', 'Your month'], rows: months.map((m, i) => [monthName(m.d), rpl(m.h.p95[zi]), rand(costs[i])]), align: ['l', 'r', 'r'] },
     };
   }),
@@ -185,7 +185,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
 
   /** Levies paid over a year. */
   levy: (arg = {}) => spec([PRODUCT('p95', ['p95', 'd50']), { id: 'litres', label: 'Litres a month', def: 150, unit: 'litres', max: 100000 }], arg, (v) => {
-    const p = prod(v), l = n(v, 'litres') * 12, fl = isPetrol(p) ? LAST_MONTH.fuelLevy.petrol : LAST_MONTH.fuelLevy.diesel, full = isPetrol(p) ? PREV_MONTH.fuelLevy.petrol : PREV_MONTH.fuelLevy.diesel;
+    const p = prod(v), l = n(v, 'litres') * 12, fl = isPetrol(p) ? LAST_MONTH.fuelLevy.petrol : LAST_MONTH.fuelLevy.diesel, full = isPetrol(p) ? LEVY_FULL.petrol : LEVY_FULL.diesel;
     return {
       label: 'Fuel levy and Road Accident Fund (RAF) levy in a year', value: rand(tank(l, full + LAST_MONTH.raf)), sub: `at the full rates (${cents(full)} and ${cents(LAST_MONTH.raf)} a litre)`,
       example: `Example: ${num(n(v, 'litres'))} litres a month`,
@@ -200,7 +200,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
     return {
       label: 'Slate levy in your month', value: rand(tank(l, now)), sub: `${cents(now)} a litre since ${day(LAST_MONTH.effective)}`,
       example: `Example: ${num(l)} litres a month`,
-      rows: [[`At October’s ${cents(prev)}`, rand(tank(l, prev))], [`At the 2026 peak of ${cents(peak)}`, rand(tank(l, peak))], ['A year at today’s rate', rand(tank(l * 12, now))]],
+      rows: [[`At the previous rate of ${cents(prev)}`, rand(tank(l, prev))], [`At the 2026 peak of ${cents(peak)}`, rand(tank(l, peak))], ['A year at today’s rate', rand(tank(l * 12, now))]],
     };
   }),
 
@@ -252,7 +252,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
   paraffin: (arg = {}) => spec([{ id: 'litres', label: 'Litres a month', def: 20, unit: 'litres', max: 5000 }], arg, (v) => {
     const l = n(v, 'litres'), f = forecast({ product: 'ipw' }), cap = LATEST.inForce.smnrp as number, capNext = cap + Math.round(f.change * SMNRP_RATIO);
     return {
-      label: 'Most you can be charged a month', value: rand(tank(l, cap)), sub: `${rpl(cap)} a litre, single maximum national retail price until ${day('2026-12-01')}`,
+      label: 'Most you can be charged a month', value: rand(tank(l, cap)), sub: `${rpl(cap)} a litre, single maximum national retail price until ${day(IN_FORCE_UNTIL)}`,
       example: `Example: ${num(l)} litres a month`,
       rows: [[`From ${day(NEXT_CHANGE)} (estimate)`, rand(tank(l, capNext))], ['Wholesale price, Gauteng', `${rpl(f.now)} a litre`], [`In ${monthName(PREV_MONTH.effective)}`, rand(tank(l, PREV_MONTH.smnrp))]],
     };

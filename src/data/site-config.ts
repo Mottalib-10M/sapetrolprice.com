@@ -12,7 +12,12 @@ export const CURRENCY = 'ZAR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+/** Date of the last real change (MASTERFACTORY IV.8.2): the last commit touching src/ (scripts/date-maj.mjs, prebuild)
+ *  or the last reading of the CEF and SARB figures, whichever is later. Never typed by hand. */
+import DATE_MAJ from './date-maj.json';
+import CEF_DATA from './cef.json';
+import SARB_DATA from './sarb.json';
+export const LAST_UPDATED: string = [DATE_MAJ.date, CEF_DATA.built, SARB_DATA.built].sort().pop()!;
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of South African fuel price and interest rate calculators built on Central Energy Fund and Reserve Bank figures"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners turns the figures the Central Energy Fund publishes for the Department of Mineral and Petroleum Resources into answers: the over- or under-recovery building up during the month, what it means for next month's pump price once levies change, what a litre is made of, and what a tank or a month of driving costs. Interest rate pages use the policy and prime rates of the South African Reserve Bank. We sell no fuel, no loan and no insurance, and ask for no contact details."};
