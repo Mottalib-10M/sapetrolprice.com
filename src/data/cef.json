@@ -1,6 +1,6 @@
 {
  "_doc": "Figures read in the Central Energy Fund documents listed in `doc` (media statements of 2026 and daily Basic Fuel Price sheets), by scripts/data/build-cef.py. Cents per litre (LPG: cents per kilogram). Change: + = increase. Recovery: + = over-recovery (price falls next month), - = under-recovery.",
- "built": "2026-12-11",
+ "built": "2026-12-12",
  "statementsPage": "https://cefgroup.co.za/2026-3/",
  "months": [
   {
@@ -1770,11 +1770,11 @@
    "doc": "https://cefgroup.co.za/wp-content/uploads/2026/11/Daily-12-11-2026.pdf"
   },
   {
-   "date": "2026-12-09",
-   "zarusd": 17.425,
+   "date": "2026-12-10",
+   "zarusd": 17.4515,
    "window": [
     "2026-11-27",
-    "2026-12-09"
+    "2026-12-10"
    ],
    "inForce": {
     "p95": 2672.0,
@@ -1785,11 +1785,11 @@
     "smnrp": 3113.0
    },
    "bfp": {
-    "p95": 1412.683,
-    "p93": 1377.782,
-    "d50": 1893.14,
-    "d005": 1895.395,
-    "ip": 1815.358
+    "p95": 1413.495,
+    "p93": 1383.251,
+    "d50": 1888.574,
+    "d005": 1891.676,
+    "ip": 1805.488
    },
    "contribution": {
     "p95": 1437.29,
@@ -1799,34 +1799,34 @@
     "ip": 2120.128
    },
    "day": {
-    "p95": 24.607,
-    "p93": 22.508,
-    "d50": 249.49,
-    "d005": 275.635,
-    "ip": 304.77
+    "p95": 23.795,
+    "p93": 17.039,
+    "d50": 254.056,
+    "d005": 279.354,
+    "ip": 314.64
    },
    "average": {
-    "p95": 198.223,
-    "p93": 189.989,
-    "d50": 264.796,
-    "d005": 298.48,
-    "ip": 357.878
+    "p95": 180.78,
+    "p93": 172.694,
+    "d50": 263.722,
+    "d005": 296.568,
+    "ip": 353.554
    },
    "fromProduct": {
-    "p95": 237.297,
-    "p93": 228.246,
-    "d50": 320.188,
-    "d005": 354.157,
-    "ip": 411.074
+    "p95": 220.411,
+    "p93": 211.494,
+    "d50": 319.572,
+    "d005": 352.686,
+    "ip": 407.166
    },
    "fromRand": {
-    "p95": -39.074,
-    "p93": -38.257,
-    "d50": -55.392,
-    "d005": -55.677,
-    "ip": -53.196
+    "p95": -39.631,
+    "p93": -38.8,
+    "d50": -55.85,
+    "d005": -56.118,
+    "ip": -53.612
    },
-   "doc": "https://cefgroup.co.za/wp-content/uploads/2026/12/Daily-09-12-2026.pdf"
+   "doc": "https://cefgroup.co.za/wp-content/uploads/2026/12/Daily-10-12-2026.pdf"
   }
  ]
 }
