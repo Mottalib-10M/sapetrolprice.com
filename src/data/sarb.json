@@ -1,6 +1,6 @@
 {
  "_doc": "South African Reserve Bank figures read by scripts/data/build-sarb.py. Rates in percent. steps: date from which each rate applied, as published in the daily series.",
- "built": "2026-12-24",
+ "built": "2026-12-25",
  "api": "https://custom.resbank.co.za/SarbWebApi/WebIndicators/",
  "mpcPage": "https://www.resbank.co.za/en/home/what-we-do/monetary-policy/monetary-policy-committee",
  "repo": {
